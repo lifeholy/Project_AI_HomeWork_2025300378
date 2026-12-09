@@ -21,7 +21,7 @@
     "inspection_commands": {
         "daily_fas": {
             "name": "일일 FAS 점검 (F100-2-001)",
-            "cmd": "ping -n 1 -w 1000 172.21.126.31 && sc query MSSQLSERVER",
+            "cmd": "ping -n 1 -w 1000 10.0.0.11 && sc query MSSQLSERVER",
             "timeout_sec": 10
         },
         "daily_eai": {

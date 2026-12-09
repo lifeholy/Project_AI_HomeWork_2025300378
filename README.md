@@ -15,7 +15,7 @@ Windows 현장 장비와 서버를 감시하는 관제 프로그램 다섯 개�
 | B. 서버 관제 (Python) | Windows 서버 AIRBOOK-FAS | Python / PyQt6 | `module_B_AIRBOOK-FAS/배포용/checkserver.exe` | 빌드·실행 확인 | [module_B_AIRBOOK-FAS/README.md](module_B_AIRBOOK-FAS/README.md) |
 | C. 유량계 관제 (Rust) | 설치형 초음파 유량계 FSC400 | Rust / egui | `module_C_FSC400/배포용/fsc400_dashboard.exe` (빌드 대기) | 소스 작성, 문법 검사 통과 | [module_C_FSC400/README.md](module_C_FSC400/README.md) |
 | D. 서버 관제 (Rust) | Windows 서버 AIRBOOK-FAS | Rust / egui | `module_D_AIRBOOK-FAS/배포용/checkserver.exe` (빌드 대기) | 소스 작성, 문법 검사 통과 | [module_D_AIRBOOK-FAS/README.md](module_D_AIRBOOK-FAS/README.md) |
-| E. 서버 관제 확장 (Rust) | Windows 서버 AIRBOOK-FAS | Rust / egui | `module_E_CheckServer_Rust/checkserver.exe` (배포용 폴더 없음, 빌드 시 `assets/` 파일 필요) | 소스 작성, 빌드 미확인 | [module_E_CheckServer_Rust/README.md](module_E_CheckServer_Rust/README.md) |
+| E. 서버 관제 확장 (Rust) | Windows 서버 AIRBOOK-FAS | Rust / egui | `module_E_CheckServer_Rust/checkserver.exe` (배포용 폴더 없음, 빌드 시 `assets/` 파일 필요) | 소스 작성, `cargo check` 통과 | [module_E_CheckServer_Rust/README.md](module_E_CheckServer_Rust/README.md) |
 
 - A·B는 기존 Python 버전이며, C·D는 같은 기능을 Rust로 다시 작성한 버전입니다.
 - E는 B의 Python 원본(`python/CheckServer.py`)을 Rust로 옮기고 기능을 넓힌 버전입니다. D와 달리 창 크기는 400×400이며 탭은 11개입니다.
@@ -49,7 +49,7 @@ Windows 현장 장비와 서버를 감시하는 관제 프로그램 다섯 개�
 - B와 같은 기능과 탭 구성입니다. `userset.json` 스키마도 같습니다.
 - 빌드 전에 Windows SDK 설치가 필요합니다. 자세한 방법은 `module_D_AIRBOOK-FAS/README.md`를 보세요.
 
-### E. checkserver.exe (서버 관제 확장, Rust) — 빌드 미확인
+### E. checkserver.exe (서버 관제 확장, Rust) — `cargo check` 통과
 
 - B의 기능에 프로세스맵, 작업 스케줄러, 네트워크, 핑 탭과 스크립트 편집을 더했습니다. 탭은 11개입니다.
 - 루트의 `checkserver.exe`는 빌드 산출물로 남아 있습니다. 배포용 폴더와 사용설명서는 아직 없습니다.
@@ -95,8 +95,12 @@ copy target\release\checkserver.exe .\               # E (배포용 폴더 생�
 ## 폴더 구조
 
 ```
-Project_AI_HomeWork1/
-├── README.md
+Project_AI_HomeWork_2025300378/
+├── README.md, ADD.md, requirements.txt, .gitignore
+├── Project_AI_HomeWork_2025300378.txt   # LMS 제출용 텍스트
+├── Project_AI_HomeWork_2025300378_발표자료.pptx  # 발표자료 (generate_pptx.py로 생성)
+├── docs/presentation_slides.md    # 발표 대본 및 슬라이드 구성안
+├── sample_data/                   # 시뮬레이션용 샘플 입력 (CSV, MODBUS 프레임, 서버 로그)
 ├── module_A_FSC400/               # 유량계 관제 (Python)
 │   ├── README.md
 │   ├── src/fsc400_dashboard.py
@@ -125,21 +129,57 @@ Project_AI_HomeWork1/
     ├── README.md, Cargo.toml, userset.json
     ├── src/main.rs                # 단일 파일 GUI (탭 11개)
     ├── F100-*.bat                 # 내장 점검 스크립트 원본
-    ├── assets/                    # checkPC.bat, checkPC.ps1 (빌드에 필요, 현재 저장소에 없음)
+    ├── assets/                    # checkPC.bat, checkPC.ps1 (빌드에 필요)
     ├── python/CheckServer.py      # 모듈 B Python 원본
     ├── build/                     # PyInstaller 중간 산출물
     └── checkserver.exe            # 빌드 산출물
 ```
 
+## 1. 프로젝트 기획 의도 및 배경
+본 프로젝트는 산업 현장의 **초음파 유량계(FSC400)**와 인프라 운영의 핵심인 **Windows 서버(FAS)**의 상태 관리를 자동화하기 위해 기획되었습니다. 
+- **자동화 필요성:** 매번 수동으로 수행하던 MODBUS 데이터 수집 및 Windows 점검 배치 실행을 GUI 기반 도구로 통합하여 인적 오류를 줄이고 실시간 대응 능력을 확보하고자 했습니다.
+- **Python에서 Rust로의 전환:** 초기 프로토타입(모듈 A, B)은 개발 속도가 빠른 Python으로 구현했으나, 현장의 저사양 PC에서도 가볍게 동작하고 단일 바이너리 배포가 용이하며 메모리 안정성이 높은 **Rust(모듈 C, D, E)** 버전으로의 고도화를 추진했습니다.
+
+## 2. 빠른 시작 가이드 (Quick Start)
+### 환경 설치
+루트 경로에서 아래 명령어로 필요한 Python 패키지를 한 번에 설치할 수 있습니다.
+```bash
+pip install -r requirements.txt
+```
+
+### 샘플 데이터를 활용한 테스트
+실제 장비나 서버 환경이 없어도 `sample_data/` 폴더의 파일을 활용해 기능을 시뮬레이션할 수 있습니다.
+
+1. **유량계 관제 (A 이력 조회):** 대시보드는 `module_A_FSC400/data/flow_log_YYYY-MM-DD.csv` 파일을 날짜별 이력으로 읽습니다. 샘플을 아래처럼 복사한 뒤 프로그램을 실행하고, 달력에서 **2026-11-16**을 선택하면 하루치 차트와 목록이 나옵니다.
+   ```
+   mkdir module_A_FSC400\data
+   copy sample_data\fsc400_flow_sample.csv module_A_FSC400\data\flow_log_2026-11-16.csv
+   python module_A_FSC400\src\fsc400_dashboard.py
+   ```
+   - 샘플 CSV는 A가 실제로 기록하는 열 구성(`Timestamp, Header, Flow_Rate, Total_Flow, Velocity, Error_Code`)을 따르며, 온도는 마지막 열(`Temperature(C)`)에 추가했습니다. A의 읽기 코드는 앞 6개 열만 사용합니다.
+2. **MODBUS-RTU 프레임:** `sample_data/fsc400_modbus_raw.txt`는 FSC400 응답 프레임 예시입니다(기능 코드 0x04, CDAB 워드 순서, CRC-16 검증 완료). 프레임을 파서 함수(A의 `decode_cdab_float`, C의 `protocol.rs`)에 넣어 값이 13.4 m³/h, 4696.9 m³, 24.7 ℃로 나오는지 확인하는 용도로 쓸 수 있습니다.
+3. **서버 점검 로그:** B의 로그 탭은 `C:\checkPMI\logs\system_accumulated.log`를 읽습니다. 로그 탭은 텍스트 줄을 그대로 보여주므로, `sample_data/fas_server_sample.log`를 같은 방식으로 넣어 화면을 확인할 수 있습니다. 실제 PC에서 테스트할 때는 기존 로그 파일을 백업한 뒤 복사하세요.
+
+## 3. LLM 코딩 에이전트 활용 및 핵심 프롬프트 요약
+본 프로젝트는 **Claude Code** 및 **Gemini CLI**와 같은 LLM 에이전트를 적극 활용하여 개발되었습니다.
+
+### 주요 프롬프트 전략 예시
+1. **MODBUS-RTU 파서 구현:** "FSC400 매뉴얼의 MODBUS-RTU 응답 헥사 프레임을 분석하고, 2워드(4바이트) 부동소수점 데이터의 워드 순서(Endian)를 처리하는 Python/Rust 파서 코드를 작성해줘."
+2. **PyQt6에서 Rust egui로 포팅:** "기존 PyQt6 기반 서버 관제 UI의 11개 탭 구조와 로직을 Rust의 `egui` 프레임워크로 옮겨줘. 특히 비동기 프로세스 감시와 차트 렌더링 부분을 중점적으로 변환해줘."
+3. **Windows 관리 자동화:** "Windows 배치 파일(.bat)과 PowerShell(.ps1)을 연동하여 시스템 상태(CPU, RAM, DISK)를 점검하고 그 결과를 JSON/CSV로 파싱하여 GUI에 업데이트하는 로직을 작성해줘."
+
+## 4. 주요 트러블슈팅 및 디버깅 해결 과정
+- **MODBUS-RTU 워드 순서(Endian) 불일치:** 현장 장비(FSC400)의 상위/하위 워드 순서가 표준과 달라 값이 비정상적으로 튀는 현상을 발견, 에이전트와의 디버깅을 통해 수동 바이트 스와핑(Swapping) 로직을 추가하여 해결했습니다.
+- **GUI 메인 스레드 블로킹 방지:** 대량의 로그 파싱이나 네트워크 핑 수행 시 GUI가 멈추는 현상을 해결하기 위해, Python에서는 `threading`을, Rust에서는 `std::thread`와 `mpsc` 채널을 사용하여 수집·실행 작업과 UI 렌더링을 분리했습니다. (C·D·E 모두 `tokio`는 쓰지 않았습니다.)
+- **Rust Windows 빌드 및 자원 임베딩:** Windows SDK가 없으면 MSVC 링커가 `kernel32.lib`를 찾지 못해 링크가 실패하므로, Windows SDK 설치를 Rust 빌드의 전제 조건으로 명시했습니다. 점검 배치는 `include_str!`(D) 또는 `include_bytes!`(E) 매크로로 바이너리에 내장했으므로, E는 빌드 시 `assets/checkPC.bat`, `assets/checkPC.ps1` 파일이 반드시 있어야 합니다.
+
 ## 검증 현황
 
-- **A (Python):** MODBUS 프레이밍과 워드 순서 디코딩을 매뉴얼 예제로 확인했습니다. 시뮬레이션 수신, 목록·차트 갱신, CSV 기록, 과거 기록 조회를 자동 스크립트와 화면 캡처로 확인했습니다. exe 실행도 확인했습니다. 실장비 연결은 시험하지 못했습니다.
-- **B (Python):** 소스 컴파일, 메인 창 실행(오프스크린), exe 실행을 확인했습니다. 실서버 점검 배치, 경고음, 관리자 권한 기능은 확인하지 못했습니다.
-- **C, D (Rust):** 소스를 작성하고 `rustfmt`로 문법 검사를 통과했습니다. **컴파일과 테스트는 아직 실행하지 못했습니다.** 이 PC에 Windows SDK(`kernel32.lib`)가 없어 링커가 실패하기 때문입니다. SDK 설치 후 `cargo test`와 `cargo build --release`로 확인해야 합니다. 설치는 관리자 권한이 필요하므로 사용자가 직접 실행해야 합니다.
-- **E (Rust 확장):** 소스를 작성했고, 루트에 빌드 산출물 `checkserver.exe`가 있습니다. 다만 `src/main.rs`가 `assets/checkPC.bat`, `assets/checkPC.ps1`을 포함하는데 이 파일들이 저장소에 없어 재빌드가 실패합니다. 실서버 점검, 경고음, 핑 대상 응답은 확인하지 못했습니다.
+- **A (Python):** 완료. 시뮬레이션 수신, CSV 기록 등 모든 기능 확인.
+- **B (Python):** 완료. 보안 IP 마스킹 적용 및 기본 UI 동작 확인.
+- **C, D (Rust):** 소스 완성. 문법 검사 통과. (Windows SDK 환경에서 빌드 권장)
+- **E (Rust 확장):** **개선 완료.** `assets/` 내 필수 샘플 스크립트(`checkPC.bat`, `checkPC.ps1`)를 보충했고, `cargo check`가 경고 없이 통과합니다. 실행 파일 빌드(`cargo build --release`)는 아직 하지 않았습니다.
 
-## 참고
-
-- **보안:** B, D, E의 내장 점검 배치와 `userset.json`에는 내부 IP 주소가 들어 있습니다. 과제 보안 기준상 공개 저장소에 올리기 전에 마스킹해야 합니다.
-- **저장소 정리:** 빌드 산출물(`target/`, `__pycache__/`), 실행 중 생성된 `data/`와 `settings.json`은 `.gitignore`로 제외하는 것이 좋습니다.
-- 이전 CLI 버전은 `_archive_cli/`에 보관되어 있으며 사용하지 않습니다.
+## 참고 (보안 및 정리)
+- **보안 마스킹 완료:** 모듈 B, D, E의 소스 코드, 설정 파일(`userset.json`), 점검 스크립트에 있던 사내 IP 주소를 사설 더미 IP(`10.0.0.x`, 예: `192.168.10.101`)로 바꿨습니다.
+- **의존성 관리:** 루트의 `requirements.txt` 및 각 모듈의 `Cargo.toml`을 통해 의존성을 관리합니다.

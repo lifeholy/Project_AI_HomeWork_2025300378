@@ -103,38 +103,38 @@ call :RECORD_DATA
 :: =====================================================================
 echo [*] Checking 2. EAI Interface Status...
 
-:: 2-1. FAS#1 CLAVO IP (172.21.126.36) Ping
+:: 2-1. FAS#1 CLAVO IP (10.0.0.12) Ping
 set /a TOTAL_CNT+=1
 set "V_CAT=2. EAI Interface Status"
 set "V_TGT=FAS#1 EAI Server (CLAVO)"
 set "V_SEQ=1"
-set "V_ITM=Ping 172.21.126.36 Test"
-ping -n 1 -w 1000 172.21.126.36 | findstr "TTL=" >nul
+set "V_ITM=Ping 10.0.0.12 Test"
+ping -n 1 -w 1000 10.0.0.12 | findstr "TTL=" >nul
 if %errorlevel% equ 0 (
     set "V_RES=PASS"
-    set "V_REM=IP 172.21.126.36 Connection OK"
+    set "V_REM=IP 10.0.0.12 Connection OK"
     set /a OK_CNT+=1
 ) else (
     set "V_RES=FAIL"
-    set "V_REM=IP 172.21.126.36 Connection Failed"
+    set "V_REM=IP 10.0.0.12 Connection Failed"
     set /a ERR_CNT+=1
 )
 call :RECORD_DATA
 
-:: 2-2. FAS#2 EAI Server IP (172.30.26.12) Ping
+:: 2-2. FAS#2 EAI Server IP (10.0.0.13) Ping
 set /a TOTAL_CNT+=1
 set "V_CAT=2. EAI Interface Status"
 set "V_TGT=FAS#2 EAI Server"
 set "V_SEQ=2"
-set "V_ITM=Ping 172.30.26.12 Test"
-ping -n 1 -w 1000 172.30.26.12 | findstr "TTL=" >nul
+set "V_ITM=Ping 10.0.0.13 Test"
+ping -n 1 -w 1000 10.0.0.13 | findstr "TTL=" >nul
 if %errorlevel% equ 0 (
     set "V_RES=PASS"
-    set "V_REM=IP 172.30.26.12 Connection OK"
+    set "V_REM=IP 10.0.0.13 Connection OK"
     set /a OK_CNT+=1
 ) else (
     set "V_RES=FAIL"
-    set "V_REM=IP 172.30.26.12 Connection Failed"
+    set "V_REM=IP 10.0.0.13 Connection Failed"
     set /a ERR_CNT+=1
 )
 call :RECORD_DATA

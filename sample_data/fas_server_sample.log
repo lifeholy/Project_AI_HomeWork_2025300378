@@ -1,0 +1,9 @@
+[2026-12-09 10:00:00] INFO: Server Health Check Started.
+[2026-12-09 10:00:01] CPU: 12.5% | RAM: 45.2% | DISK(C:): 67.8%
+[2026-12-09 10:00:02] SERVICE: MSSQLSERVER is Running.
+[2026-12-09 10:00:03] PORT: 1433 is Listening.
+[2026-12-09 10:00:04] PING: 192.168.10.101 (FAS#1) -> OK
+[2026-12-09 10:00:05] INFO: All systems normal.
+[2026-12-09 11:00:00] INFO: Hourly deep inspection start.
+[2026-12-09 11:00:10] WARN: RAM usage spike detected (82.1%).
+[2026-12-09 11:00:15] INFO: Service restart not required.

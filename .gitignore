@@ -1,0 +1,33 @@
+# Build artifacts (임시 빌드 캐시)
+**/target/
+**/__pycache__/
+**/*.spec
+**/build/
+**/dist/
+
+# Local settings and runtime data (실행 중 생성되는 데이터)
+**/data/
+**/settings.json
+**/*.log
+!sample_data/*.log
+
+# IDE settings
+.vscode/
+.idea/
+
+# Python virtual environment
+venv/
+.venv/
+
+# 필수 제출물은 명시적으로 추적 (README, requirements, 샘플 데이터, 발표자료, 소스)
+!README.md
+!ADD.md
+!requirements.txt
+!Project_AI_HomeWork_2025300378.txt
+!sample_data/
+!sample_data/**
+!docs/
+!docs/**
+!*.pptx
+!*.pdf
+!generate_pptx.py

@@ -1,0 +1,10 @@
+# Module A (FSC400 대시보드) / Module B (AIRBOOK-FAS 점검 GUI) 실행 의존성
+# 설치: python -m pip install -r requirements.txt
+# 버전은 개발/검증 환경(Python 3.12, Windows 11)에서 확인된 버전입니다.
+# tkinter, csv, json, threading, subprocess, winsound 등은 Python 표준 라이브러리이므로 별도 설치가 필요 없습니다.
+
+ttkbootstrap==1.20.3
+matplotlib==3.10.1
+pyserial==3.5
+PyQt6==6.11.0
+psutil==7.0.0

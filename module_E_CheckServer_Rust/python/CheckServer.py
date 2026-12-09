@@ -66,15 +66,15 @@ set /a TOTAL_CNT+=1
 set "V_CAT=1. FAS Server Program Status"
 set "V_TGT=FAS#1 FAS Server"
 set "V_SEQ=1"
-set "V_ITM=Remote IP 172.21.126.31 Ping Test"
-ping -n 1 -w 1000 172.21.126.31 | findstr "TTL=" >nul
+set "V_ITM=Remote IP 10.0.0.11 Ping Test"
+ping -n 1 -w 1000 10.0.0.11 | findstr "TTL=" >nul
 if %errorlevel% equ 0 (
     set "V_RES=PASS"
-    set "V_REM=IP 172.21.126.31 Connection OK"
+    set "V_REM=IP 10.0.0.11 Connection OK"
     set /a OK_CNT+=1
 ) else (
     set "V_RES=FAIL"
-    set "V_REM=IP 172.21.126.31 No Response"
+    set "V_REM=IP 10.0.0.11 No Response"
     set /a ERR_CNT+=1
 )
 call :RECORD_DATA

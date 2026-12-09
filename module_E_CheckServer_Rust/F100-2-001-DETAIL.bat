@@ -55,20 +55,20 @@ echo.
 :: =====================================================================
 echo [*] [1/5] Checking FAS#1 Program Deep Status...
 
-:: 1-1. Server View Remote IP 172.21.126.31 Ping
+:: 1-1. Server View Remote IP 192.168.10.101 Ping
 set /a TOTAL_CNT+=1
-set "V_CAT=1. FAS Server Program Status"
-set "V_TGT=FAS#1 FAS Server"
+set "V_CAT=1. FAS Server Status"
+set "V_TGT=FAS#1 Server (View)"
 set "V_SEQ=1"
-set "V_ITM=Remote IP 172.21.126.31 Reachability"
-ping -n 2 -w 1000 172.21.126.31 | findstr "TTL=" >nul
+set "V_ITM=Remote IP 192.168.10.101 Reachability"
+ping -n 2 -w 1000 192.168.10.101 | findstr "TTL=" >nul
 if %errorlevel% equ 0 (
     set "V_RES=PASS"
-    set "V_REM=IP 172.21.126.31 Reachable (TTL Verified)"
+    set "V_REM=IP 192.168.10.101 Reachable (TTL Verified)"
     set /a OK_CNT+=1
 ) else (
     set "V_RES=FAIL"
-    set "V_REM=IP 172.21.126.31 Unreachable (Check Network Link)"
+    set "V_REM=IP 192.168.10.101 Unreachable (Check Network Link)"
     set /a ERR_CNT+=1
 )
 call :RECORD_DATA
